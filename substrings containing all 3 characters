@@ -1,0 +1,26 @@
+class Solution {
+public:
+    int numberOfSubstrings(string s) {
+        int n = s.size();
+        vector<int> freq(3, 0);  // freq for 'a', 'b', 'c'
+        int left = 0, right = 0;
+        int count = 0;           // total number of valid substrings
+        int curCount = 0;        // to check if all 3 chars are present
+
+        for (right = 0; right < n; right++) {
+            freq[s[right] - 'a']++;
+
+            // If we have all 3 characters at least once
+            while (freq[0] > 0 && freq[1] > 0 && freq[2] > 0) {
+                // All substrings starting from `left` to `n-1` with this window are valid
+                count += (n - right);
+
+                // Move left to shrink window
+                freq[s[left] - 'a']--;
+                left++;
+            }
+        }
+
+        return count;
+    }
+};
